@@ -550,6 +550,30 @@ html[data-theme='light'] .hero-arcs {
   opacity: 0.75;
 }
 
+.arc-group-1 {
+  --delay: 0.35s;
+}
+
+.arc-group-2 {
+  --delay: 0.55s;
+}
+
+.arc-group-3 {
+  --delay: 0.75s;
+}
+
+.arc-line-1 {
+  --len: 622;
+}
+
+.arc-line-2 {
+  --len: 800;
+}
+
+.arc-line-3 {
+  --len: 690;
+}
+
 .arc-line {
   stroke-dasharray: var(--len);
   stroke-dashoffset: var(--len);
@@ -680,6 +704,26 @@ html[data-theme='light'] .hero-kicker {
 .hero-rise {
   opacity: 0;
   animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rise-1 {
+  animation-delay: 0.1s;
+}
+
+.rise-2 {
+  animation-delay: 0.2s;
+}
+
+.rise-3 {
+  animation-delay: 0.32s;
+}
+
+.rise-4 {
+  animation-delay: 0.42s;
+}
+
+.rise-5 {
+  animation-delay: 0.5s;
 }
 
 /* ============================================================
