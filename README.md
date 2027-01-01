@@ -23,10 +23,6 @@ mohamed-trabelsi-tp-web/
 - CSS3 : Flexbox, Grid, media queries, thème clair/sombre
 - JavaScript : DOM, événements, localStorage
 
-## Mise en ligne
-
-Le site est publié avec GitHub Pages, depuis la branche `main` : https://mohamedtrabelsi729.github.io/portfoli/cv-portfolio/
-
 ## Auteur
 
 Mohamed Trabelsi — ESEN Manouba, cybersécurité et informatique de gestion.  
