@@ -66,6 +66,60 @@ document.addEventListener('keydown', function (event) {
 
 updateThemeButtons(currentTheme())
 
+const portrait = document.querySelector('.hero-portrait')
+const portraitReveal = portrait ? portrait.querySelector('.hero-reveal') : null
+
+if (portrait && portraitReveal) {
+  let targetX = -999
+  let targetY = -999
+  let smoothX = -999
+  let smoothY = -999
+  let rafId = 0
+
+  function drawReveal() {
+    smoothX += (targetX - smoothX) * 0.25
+    smoothY += (targetY - smoothY) * 0.25
+    const rect = portrait.getBoundingClientRect()
+    const localX = smoothX - rect.left
+    const localY = smoothY - rect.top
+    const pad = 220
+    const inside =
+      localX > -pad && localY > -pad && localX < rect.width + pad && localY < rect.height + pad
+    if (inside) {
+      portrait.style.setProperty('--mx', localX.toFixed(1) + 'px')
+      portrait.style.setProperty('--my', localY.toFixed(1) + 'px')
+      portrait.classList.add('reveal-on')
+    } else {
+      portrait.classList.remove('reveal-on')
+    }
+    if (Math.abs(targetX - smoothX) > 0.5 || Math.abs(targetY - smoothY) > 0.5) {
+      rafId = requestAnimationFrame(drawReveal)
+    } else {
+      rafId = 0
+    }
+  }
+
+  function moveReveal(x, y) {
+    targetX = x
+    targetY = y
+    if (smoothX < -500) {
+      smoothX = x
+      smoothY = y
+    }
+    if (!rafId) rafId = requestAnimationFrame(drawReveal)
+  }
+
+  window.addEventListener('pointermove', function (event) {
+    moveReveal(event.clientX, event.clientY)
+  }, { passive: true })
+
+  window.addEventListener('touchmove', function (event) {
+    if (event.touches.length > 0) {
+      moveReveal(event.touches[0].clientX, event.touches[0].clientY)
+    }
+  }, { passive: true })
+}
+
 const backToTop = document.getElementById('back-to-top')
 if (backToTop) {
   window.addEventListener('scroll', function () {

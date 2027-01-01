@@ -502,6 +502,47 @@ html[data-theme='light'] .bg-grid {
   object-position: center 22%;
 }
 
+.hero-portrait .hero-base {
+  filter: saturate(0.35) brightness(0.72);
+}
+
+.hero-portrait .hero-reveal {
+  --r: 150px;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: saturate(1.25) brightness(1.08);
+  transition: opacity 0.25s ease;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    #000 40%,
+    rgba(0, 0, 0, 0.75) 60%,
+    rgba(0, 0, 0, 0.4) 75%,
+    rgba(0, 0, 0, 0.12) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    #000 40%,
+    rgba(0, 0, 0, 0.75) 60%,
+    rgba(0, 0, 0, 0.4) 75%,
+    rgba(0, 0, 0, 0.12) 88%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-portrait .hero-reveal {
+    --r: 220px;
+  }
+}
+
+.hero-portrait.reveal-on .hero-reveal {
+  opacity: 1;
+}
+
 @media (min-width: 768px) {
   .hero-portrait {
     top: 46%;
