@@ -745,7 +745,6 @@ html[data-theme='light'] .hero-kicker {
 /* ============================================================
    Boutons
    ============================================================ */
-.btn,
 .btn-solid,
 .btn-ghost {
   display: inline-flex;
@@ -763,14 +762,12 @@ html[data-theme='light'] .hero-kicker {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
-.btn-solid,
-.btn-primary {
+.btn-solid {
   background: var(--color-fg);
   color: var(--color-bg);
 }
 
-.btn-solid:hover,
-.btn-primary:hover {
+.btn-solid:hover {
   background: var(--color-accent);
   color: #020617;
 }
