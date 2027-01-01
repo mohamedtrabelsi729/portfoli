@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0a0c0f">
+    <meta name="theme-color" content="#02050a">
     <script>
       try {
         if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
@@ -14,131 +14,372 @@
     <meta
       name="description"
       content="Portfolio de Mohamed Trabelsi, étudiant en cybersécurité et informatique de gestion : Red Team, Purple Team, Active Directory, noyau Linux et prévention de la fraude. Dix certifications, disponible immédiatement.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
   </head>
-  <body>
+  <body class="cyber">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <div class="bg-nebula" aria-hidden="true"></div>
+    <svg class="bg-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="bg-grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-width="0.6"></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#bg-grid-pattern)"></rect>
+    </svg>
+
     <header class="site-header">
-      <div class="container">
-        <a class="site-title" href="#accueil">
-          <img class="site-logo" src="images/logo.svg" alt="" width="32" height="32">
-          Mohamed Trabelsi
+      <div class="mobile-bar">
+        <a class="brand-pill" href="#accueil">
+          <img class="site-logo" src="images/logo.svg" alt="" width="22" height="22">
+          <span>Mohamed Trabelsi</span>
         </a>
-        <nav class="site-nav" aria-label="Navigation principale">
-          <a href="#formation">Formation</a>
-          <a href="#experiences">Expériences</a>
-          <a href="#competences">Compétences</a>
-          <a href="#projets">Projets</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#contact">Contact</a>
+        <div class="mobile-actions">
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer au thème clair">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
             </svg>
           </button>
-          <span>Tunis</span>
-        </nav>
-        <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+          <button class="menu-button" id="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        </div>
       </div>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a class="brand" href="#accueil">
+          <img class="site-logo" src="images/logo.svg" alt="" width="22" height="22">
+          <span class="brand-name">Mohamed Trabelsi</span>
+          <span class="brand-role">Cybersécurité</span>
+        </a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="#profil">Profil</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="mailto:mtrabelsi729@gmail.com">Écrire</a>
+      </nav>
+
       <div class="mobile-menu" id="mobile-menu">
         <nav aria-label="Navigation mobile">
+          <p class="mobile-menu-head">
+            <span>Mohamed Trabelsi</span>
+            <span class="mobile-menu-status">Disponible</span>
+          </p>
           <a href="#accueil">Accueil</a>
-          <a href="#formation">Formation</a>
-          <a href="#experiences">Expériences</a>
+          <a href="#profil">Profil</a>
           <a href="#competences">Compétences</a>
           <a href="#projets">Projets</a>
           <a href="#certifications">Certifications</a>
+          <a href="#formation">Formation</a>
           <a href="#contact">Contact</a>
           <button class="theme-toggle" id="theme-toggle-mobile" type="button" aria-label="Passer au thème clair">Thème clair</button>
+          <a class="mobile-menu-cta" href="mailto:mtrabelsi729@gmail.com">Écrire un message</a>
         </nav>
       </div>
     </header>
 
     <main id="contenu" tabindex="-1">
       <section id="accueil" class="hero">
-        <div class="hero-content">
-          <p class="hero-top">
-            <span class="status-dot" aria-hidden="true"></span>
-            Disponible immédiatement
+        <div class="hero-portrait" aria-hidden="true">
+          <img src="images/mohamed.webp" alt="" width="480" height="640">
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <svg class="hero-arcs" viewBox="0 0 380 700" preserveAspectRatio="xMaxYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="arc-grad-0" gradientUnits="userSpaceOnUse" x1="-121.52" y1="-29.80" x2="207.22" y2="390.96">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"></stop>
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.1"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="arc-grad-1" gradientUnits="userSpaceOnUse" x1="110.88" y1="-27.47" x2="87.50" y2="642.08">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"></stop>
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.1"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="arc-grad-2" gradientUnits="userSpaceOnUse" x1="336.34" y1="188.72" x2="32.15" y2="737.49">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"></stop>
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.5"></stop>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.1"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+
+          <g class="arc-group" style="--delay: 0.35s">
+            <path class="arc-line" style="--len: 622" d="M -121.52 -29.80 A 330 330 0 0 1 207.22 390.96" stroke="url(#arc-grad-0)" stroke-width="1.1" fill="none"></path>
+            <circle class="arc-dot" cx="119.2" cy="62.6" r="3.4" fill="#ffffff"></circle>
+            <circle class="arc-ring" cx="119.2" cy="62.6" r="7" stroke="#ffffff" stroke-opacity="0.35" fill="none" stroke-width="1"></circle>
+            <text class="arc-text" x="135.2" y="66.6" fill="#ffffff" font-size="32" font-weight="700" font-family="'JetBrains Mono', monospace">10</text>
+            <text class="arc-label" x="137.2" y="84.6" fill="#e2e8f0" fill-opacity="0.85" font-size="8.5" font-weight="600" letter-spacing="2" font-family="'JetBrains Mono', monospace">CERTIFICATIONS</text>
+          </g>
+
+          <g class="arc-group" style="--delay: 0.55s">
+            <path class="arc-line" style="--len: 800" d="M 110.88 -27.47 A 395 395 0 0 1 87.50 642.08" stroke="url(#arc-grad-1)" stroke-width="1.1" fill="none"></path>
+            <circle class="arc-dot" cx="284.8" cy="313.8" r="3.4" fill="#ffffff"></circle>
+            <circle class="arc-ring" cx="284.8" cy="313.8" r="7" stroke="#ffffff" stroke-opacity="0.35" fill="none" stroke-width="1"></circle>
+            <text class="arc-text" x="300.8" y="317.8" fill="#ffffff" font-size="32" font-weight="700" font-family="'JetBrains Mono', monospace">6</text>
+            <text class="arc-label" x="302.8" y="335.8" fill="#e2e8f0" fill-opacity="0.85" font-size="8.5" font-weight="600" letter-spacing="2" font-family="'JetBrains Mono', monospace">DOMAINES</text>
+          </g>
+
+          <g class="arc-group" style="--delay: 0.75s">
+            <path class="arc-line" style="--len: 690" d="M 336.34 188.72 A 460 460 0 0 1 32.15 737.49" stroke="url(#arc-grad-2)" stroke-width="1.1" fill="none"></path>
+            <circle class="arc-dot" cx="220.9" cy="619.5" r="3.4" fill="#ffffff"></circle>
+            <circle class="arc-ring" cx="220.9" cy="619.5" r="7" stroke="#ffffff" stroke-opacity="0.35" fill="none" stroke-width="1"></circle>
+            <text class="arc-text" x="236.9" y="623.5" fill="#ffffff" font-size="32" font-weight="700" font-family="'JetBrains Mono', monospace">3</text>
+            <text class="arc-label" x="238.9" y="641.5" fill="#e2e8f0" fill-opacity="0.85" font-size="8.5" font-weight="600" letter-spacing="2" font-family="'JetBrains Mono', monospace">LANGUES</text>
+          </g>
+        </svg>
+
+        <div class="hero-copy">
+          <p class="hero-kicker hero-rise" style="animation-delay: 0.1s">
+            Mohamed Trabelsi · Cybersécurité &amp; informatique de gestion
           </p>
-          <h1>
-            <span>Mohamed</span>
-            <span>Trabelsi</span>
+          <h1 class="hero-title hero-rise" style="animation-delay: 0.2s">
+            Comprendre l’attaque pour mieux défendre
           </h1>
-          <div class="hero-grid">
-            <div>
-              <p class="hero-role">Étudiant en cybersécurité &amp; informatique de gestion</p>
-              <p class="hero-intro">Polyvalent, rigoureux et ponctuel, je suis étudiant en informatique de gestion et titulaire de dix certifications en cybersécurité — Red Team, Purple Team, Python et prévention de la fraude. Disponible immédiatement.</p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="#certifications">Voir les certifications</a>
-                <a class="btn-link" href="https://github.com/Dmmc762" target="_blank" rel="noreferrer">GitHub</a>
-                <a class="btn-link" href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <p class="hero-lead hero-rise" style="animation-delay: 0.32s">
+            Étudiant en informatique de gestion et titulaire de dix certifications en cybersécurité —
+            Red Team, Purple Team, Python et prévention de la fraude. Polyvalent, rigoureux et ponctuel,
+            disponible immédiatement.
+          </p>
+          <div class="hero-actions hero-rise" style="animation-delay: 0.42s">
+            <a class="btn-solid" href="#projets">Voir les projets <span aria-hidden="true">↗</span></a>
+            <a class="btn-ghost" href="#certifications">Certifications <span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="https://github.com/mohamedtrabelsi729" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="hero-link" href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+          <p class="hero-status hero-rise" style="animation-delay: 0.5s">
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible immédiatement · Manouba, Tunisie
+          </p>
+        </div>
+      </section>
+
+      <section id="profil" class="section">
+        <div class="section-intro">
+          <p class="section-eyebrow">01 · Profil</p>
+          <h2 class="section-heading">Comprendre l’attaque pour mieux défendre</h2>
+          <p class="section-lead">
+            Issu d’un baccalauréat professionnel en informatique de gestion, j’ai construit mon parcours autour d’une idée simple :
+            on protège mieux un système quand on sait comment il est attaqué. Dix certifications plus tard, je continue d’explorer
+            le Red Team, le Purple Team et la programmation système.
+          </p>
+        </div>
+
+        <article class="system-row">
+          <div class="system-copy">
+            <p class="system-index">01. Red Team &amp; évasion</p>
+            <h3 class="system-title">Chaînes d’attaque complètes, dans un cadre strictement autorisé</h3>
+            <p class="system-text">
+              Contournement AV/EDR, développement de canaux C2 et chaînes d’attaque complètes, de la reconnaissance
+              à la post-exploitation, dans un cadre strictement autorisé.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">Red Team</li>
+              <li class="tag">AV/EDR Evasion</li>
+              <li class="tag">C2</li>
+              <li class="tag">Post-exploitation</li>
+            </ul>
+            <p class="system-stack">Red Team · AV/EDR Evasion · C2 · Post-exploitation</p>
+          </div>
+          <div class="panel">
+            <p class="panel-head"><span>Attaque · journal d’opération</span><span class="panel-mono">Autorisé</span></p>
+            <div class="panel-log">
+              <p class="log-muted">[01] Reconnaissance et cartographie de la cible</p>
+              <p class="log-accent">[02] Accès initial et mouvement latéral</p>
+              <p class="log-accent">[03] Élévation de privilèges et persistance</p>
+              <p class="log-good">[04] Évasion AV/EDR et canal C2</p>
+              <p class="log-muted">[05] Rapport et recommandations de défense</p>
+            </div>
+            <p class="panel-foot"><span>Certifications liées</span><span class="panel-mono">4 titres</span></p>
+          </div>
+        </article>
+
+        <article class="system-row system-row-reverse">
+          <div class="system-copy">
+            <p class="system-index">02. Purple Team &amp; Active Directory</p>
+            <h3 class="system-title">Attaquer et défendre les environnements Active Directory</h3>
+            <p class="system-text">
+              Attaque et défense d’environnements Active Directory et Azure AD : énumération, chemins d’attaque,
+              détection et durcissement.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">Purple Team</li>
+              <li class="tag">Active Directory</li>
+              <li class="tag">Azure AD</li>
+              <li class="tag">Détection</li>
+            </ul>
+            <p class="system-stack">Active Directory · Azure AD · Détection · Durcissement</p>
+          </div>
+          <div class="panel">
+            <p class="panel-head"><span>Cycle d’attaque et de défense</span><span class="panel-mono">Purple Team</span></p>
+            <ul class="panel-steps">
+              <li>
+                <span class="step-num">01</span>
+                <span class="step-body"><strong>Énumération</strong><small>Utilisateurs, groupes, partages et trusts</small></span>
+                <span class="step-tag">Attaque</span>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <span class="step-body"><strong>Chemins d’attaque</strong><small>Élévation de privilèges et mouvement latéral</small></span>
+                <span class="step-tag">Attaque</span>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <span class="step-body"><strong>Détection et durcissement</strong><small>Journaux, alertes et réduction de surface</small></span>
+                <span class="step-tag">Défense</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="system-row">
+          <div class="system-copy">
+            <p class="system-index">03. Linux, Python &amp; anti-fraude</p>
+            <h3 class="system-title">De la compréhension d’un mécanisme à l’outil qui le teste</h3>
+            <p class="system-text">
+              Programmation noyau Linux, automatisation en Python et prévention de la fraude en ligne —
+              de la compréhension d’un mécanisme à l’outil qui le teste.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">Noyau Linux</li>
+              <li class="tag">Python</li>
+              <li class="tag">Prévention fraude</li>
+            </ul>
+            <p class="system-stack">Linux · Python · Rootkits · Prévention de la fraude</p>
+          </div>
+          <div class="panel">
+            <p class="panel-head"><span>Domaines de travail</span><span class="panel-mono">3 axes</span></p>
+            <dl class="panel-stats">
+              <div><dt>Noyau Linux</dt><dd>Modules, appels système, rootkits</dd></div>
+              <div><dt>Python</dt><dd>Scripts de collecte, d’analyse et de surveillance</dd></div>
+              <div><dt>Anti-fraude</dt><dd>Signaux faibles et protection en ligne</dd></div>
+            </dl>
+            <p class="panel-foot"><span>Certifications liées</span><span class="panel-mono">3 titres</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section id="competences" class="section">
+        <div class="section-intro">
+          <p class="section-eyebrow">02 · Compétences</p>
+          <h2 class="section-heading">Six domaines, de l’attaque à la gestion</h2>
+          <p class="section-lead">
+            Six terrains de jeu, de la sécurité offensive à la gestion du système d’information.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="discipline-list">
+            <article class="discipline">
+              <p class="discipline-num">01</p>
+              <div>
+                <h3>Red Team &amp; évasion</h3>
+                <p>Contournement AV/EDR, développement de canaux C2 et chaînes d’attaque complètes, de la reconnaissance à la post-exploitation, dans un cadre strictement autorisé.</p>
+                <p class="discipline-meta">Red Team · AV/EDR Evasion · C2 · Post-exploitation</p>
               </div>
-            </div>
-            <div class="hero-photo-block">
-              <img class="hero-photo" src="images/mohamed.webp" alt="Mohamed Trabelsi" width="144" height="192">
-              <dl class="stats">
-                <div>
-                  <dt class="sr-only">certifications</dt>
-                  <dd>
-                    <span class="stat-value">10</span>
-                    <span class="stat-label">certifications</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt class="sr-only">domaines techniques</dt>
-                  <dd>
-                    <span class="stat-value">6</span>
-                    <span class="stat-label">domaines techniques</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt class="sr-only">langues parlées</dt>
-                  <dd>
-                    <span class="stat-value">3</span>
-                    <span class="stat-label">langues parlées</span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            </article>
+            <article class="discipline">
+              <p class="discipline-num">02</p>
+              <div>
+                <h3>Purple Team &amp; Active Directory</h3>
+                <p>Attaque et défense d’environnements Active Directory et Azure AD : énumération, chemins d’attaque, détection et durcissement.</p>
+                <p class="discipline-meta">Purple Team · Active Directory · Azure AD · Détection</p>
+              </div>
+            </article>
+            <article class="discipline">
+              <p class="discipline-num">03</p>
+              <div>
+                <h3>Linux, Python &amp; anti-fraude</h3>
+                <p>Programmation noyau Linux, automatisation en Python et prévention de la fraude en ligne — de la compréhension d’un mécanisme à l’outil qui le teste.</p>
+                <p class="discipline-meta">Noyau Linux · Python · Prévention fraude</p>
+              </div>
+            </article>
+            <article class="discipline">
+              <p class="discipline-num">04</p>
+              <div>
+                <h3>Données &amp; algorithmique</h3>
+                <p>Algorithmique et structures de données, programmation orientée objet en Java et C++, bases de données relationnelles et SQL.</p>
+                <p class="discipline-meta">Algorithmique · POO Java / C++ · SQL</p>
+              </div>
+            </article>
+            <article class="discipline">
+              <p class="discipline-num">05</p>
+              <div>
+                <h3>Web &amp; marketing digital</h3>
+                <p>Développement web côté front et back, web analytics et marketing digital : construire un site et comprendre ce qu’il produit.</p>
+                <p class="discipline-meta">HTML · CSS · JavaScript · PHP · Web Analytics</p>
+              </div>
+            </article>
+            <article class="discipline">
+              <p class="discipline-num">06</p>
+              <div>
+                <h3>Gestion &amp; économie numérique</h3>
+                <p>Comptabilité, gestion et économie numérique : la dimension métier d’un système d’information, indispensable pour dialoguer avec les équipes.</p>
+                <p class="discipline-meta">Comptabilité · Gestion · Économie numérique</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="stack-card">
+            <h3>Stack technique</h3>
+            <p class="stack-lead">Langages, outils et environnements pratiqués pendant la formation et les certifications.</p>
+            <dl class="stack-ledger">
+              <div>
+                <dt>Sécurité offensive</dt>
+                <dd>Red Team · AV/EDR Evasion · C2 · Post-exploitation</dd>
+              </div>
+              <div>
+                <dt>Défense &amp; détection</dt>
+                <dd>Active Directory · Azure AD · Purple Team · Durcissement</dd>
+              </div>
+              <div>
+                <dt>Système &amp; données</dt>
+                <dd>Noyau Linux · Rootkits · Python · Algorithmique · Java · C++ · SQL</dd>
+              </div>
+              <div>
+                <dt>Web &amp; gestion</dt>
+                <dd>HTML · CSS · JavaScript · PHP · Web Analytics · Comptabilité · Gestion</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="banner">
+          <div>
+            <h3>Je cherche un premier stage, une alternance ou un premier poste</h3>
+            <p>Disponible immédiatement, à Manouba ou sur site, pour mettre en pratique mes compétences en cybersécurité et en informatique de gestion.</p>
+          </div>
+          <div class="banner-actions">
+            <a class="btn-solid" href="#contact">Envoyer un message</a>
+            <a class="btn-ghost" href="#certifications">Voir les certifications</a>
           </div>
         </div>
       </section>
 
-      <div class="marquee-wrap" aria-hidden="true">
-        <ul class="marquee">
-          <li>Red Team <span class="marquee-dot"></span></li>
-          <li>Purple Team <span class="marquee-dot"></span></li>
-          <li>Active Directory <span class="marquee-dot"></span></li>
-          <li>AV/EDR Evasion <span class="marquee-dot"></span></li>
-          <li>Développement C2 <span class="marquee-dot"></span></li>
-          <li>Noyau Linux <span class="marquee-dot"></span></li>
-          <li>Python <span class="marquee-dot"></span></li>
-          <li>Prévention de la fraude <span class="marquee-dot"></span></li>
-          <li>Red Team <span class="marquee-dot"></span></li>
-          <li>Purple Team <span class="marquee-dot"></span></li>
-          <li>Active Directory <span class="marquee-dot"></span></li>
-          <li>AV/EDR Evasion <span class="marquee-dot"></span></li>
-          <li>Développement C2 <span class="marquee-dot"></span></li>
-          <li>Noyau Linux <span class="marquee-dot"></span></li>
-          <li>Python <span class="marquee-dot"></span></li>
-          <li>Prévention de la fraude <span class="marquee-dot"></span></li>
-        </ul>
-      </div>
-
       <section id="projets" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Projets</h2>
-          <p class="section-kicker">Sélection · projets en ligne</p>
+        <div class="section-intro">
+          <p class="section-eyebrow">03 · Projets</p>
+          <h2 class="section-heading">Sélection · projets en ligne</h2>
+          <p class="section-lead">Un projet personnel conçu et développé de bout en bout.</p>
         </div>
         <article class="project-card">
           <div class="project-image">
             <img src="images/bena-shop-2.webp" alt="Affiche BENA : quatre bocaux de harissa, d’orange et de confiture sur une table en bois, sous le logo BENA et la devise en arabe" loading="lazy">
           </div>
-          <div>
-            <p class="kicker"><span>Projet en ligne</span><span class="kicker-dot" aria-hidden="true"></span><span>Ferme familiale · Cap Bon</span></p>
+          <div class="project-body">
+            <p class="project-kicker"><span>Projet en ligne</span><span aria-hidden="true">·</span><span>Ferme familiale · Cap Bon</span></p>
             <h3 class="project-title">BENA</h3>
             <p class="project-description">Une boutique pour une ferme familiale du Cap Bon : harissa, huile d’olive, conserves et agrumes frais, chaque prix en dinar tunisien. La page d’accueil s’ouvre sur un carrousel de bocaux qui dérivent au-dessus d’une colline marron, avec un anneau de typographie serif courbe derrière eux. En dessous : la déclaration de la ferme, les best-sellers, les rayons de la boutique, l’histoire de la ferme, les recettes et les promesses.</p>
             <ul class="tag-list">
@@ -148,15 +389,16 @@
               <li class="tag">Agrumes</li>
               <li class="tag">Dinar tunisien</li>
             </ul>
-            <a class="btn btn-primary project-cta" href="https://bena-tunisian-farm-shop-qancsa.freebuff.site/" target="_blank" rel="noreferrer">Voir le site</a>
+            <a class="btn-solid project-cta" href="https://bena-tunisian-farm-shop-qancsa.freebuff.site/" target="_blank" rel="noreferrer">Voir le site <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </section>
 
       <section id="certifications" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Certifications</h2>
-          <p class="section-kicker">10 titres · Hack &amp; Fix Academy, Red Team Leaders</p>
+        <div class="section-intro">
+          <p class="section-eyebrow">04 · Certifications</p>
+          <h2 class="section-heading">Dix titres en cybersécurité</h2>
+          <p class="section-lead">Hack &amp; Fix Academy, Red Team Leaders.</p>
         </div>
         <div class="cert-grid">
           <article class="cert-card">
@@ -361,190 +603,23 @@
         </div>
       </section>
 
-      <section id="profil" class="section">
-        <div class="profile-grid">
-          <div>
-            <img class="profile-photo" src="images/mohamed.webp" alt="Mohamed Trabelsi" loading="lazy">
-          </div>
-          <div>
-            <h2 class="profile-title">Comprendre l’attaque pour mieux défendre</h2>
-            <div class="profile-text">
-              <p>Issu d’un baccalauréat professionnel en informatique de gestion, j’ai construit mon parcours autour d’une idée simple : on protège mieux un système quand on sait comment il est attaqué. Dix certifications plus tard, je continue d’explorer le Red Team, le Purple Team et la programmation système.</p>
-              <p>Je cherche aujourd’hui à mettre cette énergie au service d’une équipe : rigueur, ponctualité et envie d’apprendre. Disponible immédiatement, à Manouba ou sur site.</p>
-            </div>
-            <a class="profile-link" href="#formation">Voir la formation</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="experiences" class="section">
-        <div class="section-header">
-          <h2 class="section-title">Expériences &amp; stages</h2>
-          <p class="section-kicker">Premier stage recherché</p>
-        </div>
-        <div class="experience-grid">
-          <article class="card experience-card">
-            <p class="label-small">Objectif professionnel</p>
-            <h3>À la recherche d’un premier stage</h3>
-            <p>Je n’ai pas encore fait de stage en entreprise. Je cherche aujourd’hui un stage, une alternance ou un premier poste pour mettre en pratique mes compétences en cybersécurité et en informatique de gestion. Disponible immédiatement.</p>
-            <ul class="tag-list">
-              <li class="tag">Stage</li>
-              <li class="tag">Alternance</li>
-              <li class="tag">Premier poste</li>
-              <li class="tag">Disponible immédiatement</li>
-            </ul>
-          </article>
-          <article class="card experience-card">
-            <p class="label-small">Projet personnel</p>
-            <h3>BENA — boutique en ligne</h3>
-            <p>Conception et développement d’une boutique en ligne pour une ferme familiale du Cap Bon : harissa, huile d’olive, conserves et agrumes frais, avec les prix en dinar tunisien.</p>
-            <a class="profile-link" href="#projets">Voir le projet</a>
-          </article>
-        </div>
-      </section>
-
-      <section id="competences" class="section">
-        <div class="skills-wrap">
-          <div>
-            <h2 class="skills-title">Domaines</h2>
-            <p class="skills-subtitle">Six terrains de jeu, de la sécurité offensive à la gestion du système d’information.</p>
-          </div>
-          <ul class="skills-list">
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">01</span>
-                <span class="skill-name">Red Team &amp; évasion</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Contournement AV/EDR, développement de canaux C2 et chaînes d’attaque complètes, de la reconnaissance à la post-exploitation, dans un cadre strictement autorisé.</p>
-                  <ul class="tag-list">
-                    <li class="tag">Red Team</li>
-                    <li class="tag">AV/EDR Evasion</li>
-                    <li class="tag">C2</li>
-                    <li class="tag">Post-exploitation</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">02</span>
-                <span class="skill-name">Purple Team &amp; Active Directory</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Attaque et défense d’environnements Active Directory et Azure AD : énumération, chemins d’attaque, détection et durcissement.</p>
-                  <ul class="tag-list">
-                    <li class="tag">Purple Team</li>
-                    <li class="tag">Active Directory</li>
-                    <li class="tag">Azure AD</li>
-                    <li class="tag">Détection</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">03</span>
-                <span class="skill-name">Linux, Python &amp; anti-fraude</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Programmation noyau Linux, automatisation en Python et prévention de la fraude en ligne — de la compréhension d’un mécanisme à l’outil qui le teste.</p>
-                  <ul class="tag-list">
-                    <li class="tag">Noyau Linux</li>
-                    <li class="tag">Python</li>
-                    <li class="tag">Prévention fraude</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">04</span>
-                <span class="skill-name">Données &amp; algorithmique</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Algorithmique et structures de données, programmation orientée objet en Java et C++, bases de données relationnelles et SQL.</p>
-                  <ul class="tag-list">
-                    <li class="tag">Algorithmique</li>
-                    <li class="tag">POO · Java / C++</li>
-                    <li class="tag">SQL</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">05</span>
-                <span class="skill-name">Web &amp; marketing digital</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Développement web côté front et back, web analytics et marketing digital : construire un site et comprendre ce qu’il produit.</p>
-                  <ul class="tag-list">
-                    <li class="tag">HTML</li>
-                    <li class="tag">CSS</li>
-                    <li class="tag">JavaScript</li>
-                    <li class="tag">PHP</li>
-                    <li class="tag">Web Analytics</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="skill-item">
-              <button class="skill-button" type="button" aria-expanded="false">
-                <span class="skill-number">06</span>
-                <span class="skill-name">Gestion &amp; économie numérique</span>
-                <span class="skill-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
-                </span>
-              </button>
-              <div class="skill-panel">
-                <div class="skill-panel-inner">
-                  <p>Comptabilité, gestion et économie numérique : la dimension métier d’un système d’information, indispensable pour dialoguer avec les équipes.</p>
-                  <ul class="tag-list">
-                    <li class="tag">Comptabilité</li>
-                    <li class="tag">Gestion</li>
-                    <li class="tag">Économie numérique</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <section id="formation" class="section">
+        <div class="section-intro">
+          <p class="section-eyebrow">05 · Formation</p>
+          <h2 class="section-heading">Formation &amp; langues</h2>
+        </div>
         <div class="education-grid">
           <div>
-            <h2 class="label-small">Formation</h2>
-            <div class="card card-spaced">
-              <p class="degree">Baccalauréat professionnel</p>
-              <p class="degree-field">Informatique de gestion</p>
-              <p class="degree-school">ESEN Manouba — Manouba, Tunisie</p>
-              <p class="degree-note">Une formation qui relie le système d’information à l’entreprise : développement, bases de données, gestion et comptabilité.</p>
-            </div>
+            <h3 class="small-heading">Formation</h3>
+            <article class="edu-card">
+              <p class="edu-degree">Baccalauréat professionnel</p>
+              <p class="edu-field">Informatique de gestion</p>
+              <p class="edu-school">ESEN Manouba — Manouba, Tunisie</p>
+              <p class="edu-note">Une formation qui relie le système d’information à l’entreprise : développement, bases de données, gestion et comptabilité.</p>
+            </article>
           </div>
           <div>
-            <h2 class="label-small">Langues</h2>
+            <h3 class="small-heading">Langues</h3>
             <ul class="language-list">
               <li class="language-item">
                 <div class="language-row">
@@ -571,71 +646,92 @@
           </div>
         </div>
       </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="section-intro">
+          <p class="section-eyebrow">06 · Contact</p>
+          <h2 class="section-heading">Parlons de <span class="accent">vos besoins</span></h2>
+          <p class="section-lead">Disponible immédiatement pour un stage, une alternance ou un premier poste.</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-cta">
+              <a class="contact-email" href="mailto:mtrabelsi729@gmail.com">mtrabelsi729@gmail.com</a>
+              <span class="contact-avail"><span class="status-dot" aria-hidden="true"></span>Disponible immédiatement</span>
+            </div>
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="contact-name">Nom</label>
+                  <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Votre nom">
+                  <p class="field-error" id="contact-name-error" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="contact-email">E-mail</label>
+                  <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="nom@exemple.com">
+                  <p class="field-error" id="contact-email-error" hidden></p>
+                </div>
+                <div class="form-field full">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" required rows="5" placeholder="Votre message…"></textarea>
+                  <p class="field-error" id="contact-message-error" hidden></p>
+                </div>
+                <div class="honeypot" aria-hidden="true">
+                  <label for="contact-website">Site web</label>
+                  <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+              </div>
+              <div class="form-message" id="form-success" hidden role="status"></div>
+              <div class="form-message error" id="form-error" hidden role="alert"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn-solid" id="submit-button">Envoyer le message</button>
+                <p class="form-note">Votre message est envoyé directement à Mohamed. Votre adresse e-mail sert uniquement à vous répondre.</p>
+              </div>
+            </form>
+          </div>
+          <aside class="contact-aside">
+            <div class="panel">
+              <p class="panel-head"><span>Coordonnées</span><span class="panel-mono">Tunisie</span></p>
+              <dl class="contact-list">
+                <div class="contact-row">
+                  <dt class="contact-label">Téléphone</dt>
+                  <dd><a href="tel:+21695936127">+216 95 936 127</a></dd>
+                </div>
+                <div class="contact-row">
+                  <dt class="contact-label">Adresse</dt>
+                  <dd>1114 El Battan, Manouba</dd>
+                </div>
+                <div class="contact-row">
+                  <dt class="contact-label">Langues</dt>
+                  <dd>Français B2 · Anglais B2 · Italien A1</dd>
+                </div>
+                <div class="contact-row">
+                  <dt class="contact-label">GitHub</dt>
+                  <dd><a href="https://github.com/mohamedtrabelsi729" target="_blank" rel="noreferrer">github.com/mohamedtrabelsi729</a></dd>
+                </div>
+                <div class="contact-row">
+                  <dt class="contact-label">LinkedIn</dt>
+                  <dd><a href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noreferrer">Mohamed Trabelsi</a></dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </section>
     </main>
 
-    <footer id="contact" class="footer">
-      <div class="footer-grid">
-        <div>
-          <h2 class="footer-title">Parlons de <span>vos besoins</span></h2>
-          <div class="footer-cta">
-            <a class="footer-email" href="mailto:mtrabelsi729@gmail.com">mtrabelsi729@gmail.com</a>
-            <p class="footer-status">Disponible immédiatement</p>
-          </div>
-          <p class="form-title">Formulaire de contact</p>
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="contact-name">Nom</label>
-                <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Votre nom">
-                <p class="field-error" id="contact-name-error" hidden></p>
-              </div>
-              <div class="form-field">
-                <label for="contact-email">E-mail</label>
-                <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="nom@exemple.com">
-                <p class="field-error" id="contact-email-error" hidden></p>
-              </div>
-              <div class="form-field full">
-                <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" required rows="5" placeholder="Votre message…"></textarea>
-                <p class="field-error" id="contact-message-error" hidden></p>
-              </div>
-              <div class="honeypot" aria-hidden="true">
-                <label for="contact-website">Site web</label>
-                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-            </div>
-            <div class="form-message" id="form-success" hidden role="status"></div>
-            <div class="form-message error" id="form-error" hidden role="alert"></div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="submit-button">Envoyer le message</button>
-              <p class="form-note">Votre message est envoyé directement à Mohamed. Votre adresse e-mail sert uniquement à vous répondre.</p>
-            </div>
-          </form>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img class="site-logo" src="images/logo.svg" alt="" width="22" height="22">
+          <span class="footer-name">Mohamed Trabelsi</span>
         </div>
-        <div>
-          <dl class="contact-list">
-            <div class="contact-row">
-              <dt class="contact-label">Téléphone</dt>
-              <dd><a href="tel:+21695936127">+216 95 936 127</a></dd>
-            </div>
-            <div class="contact-row">
-              <dt class="contact-label">Adresse</dt>
-              <dd>1114 El Battan, Manouba</dd>
-            </div>
-            <div class="contact-row">
-              <dt class="contact-label">Langues</dt>
-              <dd>Français B2 · Anglais B2 · Italien A1</dd>
-            </div>
-          </dl>
+        <div class="footer-links">
+          <a href="mailto:mtrabelsi729@gmail.com">mtrabelsi729@gmail.com</a>
+          <a href="https://github.com/mohamedtrabelsi729" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="tel:+21695936127">Téléphone</a>
         </div>
-      </div>
-      <div class="container footer-socials">
-        <ul>
-          <li><a href="https://www.linkedin.com/in/trabelsi-mohammed-503227415/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/Dmmc762" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href="mailto:mtrabelsi729@gmail.com">E-mail</a></li>
-          <li><a href="tel:+21695936127">Téléphone</a></li>
-        </ul>
       </div>
     </footer>
 

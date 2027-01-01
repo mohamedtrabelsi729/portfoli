@@ -8,7 +8,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
-    meta.setAttribute('content', theme === 'light' ? '#f6f7f4' : '#0a0c0f')
+    meta.setAttribute('content', theme === 'light' ? '#f1f5f9' : '#02050a')
   }
   try {
     localStorage.setItem(STORAGE_KEY, theme)
@@ -60,6 +60,10 @@ document.querySelectorAll('#theme-toggle, #theme-toggle-mobile').forEach(functio
   button.addEventListener('click', toggleTheme)
 })
 
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') closeMenu()
+})
+
 updateThemeButtons(currentTheme())
 
 const backToTop = document.getElementById('back-to-top')
@@ -78,26 +82,6 @@ if (backToTop) {
     if (main) main.focus({ preventScroll: true })
   })
 }
-
-document.querySelectorAll('.skill-button').forEach(function (button) {
-  button.addEventListener('click', function () {
-    const item = button.closest('.skill-item')
-    const panel = item ? item.querySelector('.skill-panel') : null
-    const isOpen = item ? item.classList.contains('open') : false
-    document.querySelectorAll('.skill-item').forEach(function (other) {
-      other.classList.remove('open')
-      const otherPanel = other.querySelector('.skill-panel')
-      if (otherPanel) otherPanel.classList.remove('open')
-      const otherButton = other.querySelector('.skill-button')
-      if (otherButton) otherButton.setAttribute('aria-expanded', 'false')
-    })
-    if (!isOpen && item && panel) {
-      item.classList.add('open')
-      panel.classList.add('open')
-      button.setAttribute('aria-expanded', 'true')
-    }
-  })
-})
 
 const barObserver = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
