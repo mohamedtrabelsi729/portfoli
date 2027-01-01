@@ -6,12 +6,11 @@ Dépôt public contenant mes projets du TP de programmation web.
 
 ```
 mohamed-trabelsi-tp-web/
-|-- index.html
-|-- cv-portfolio/
-|   |-- index.html
-|   |-- css/style.css
-|   |-- js/script.js
-|   `-- images/
+`-- cv-portfolio/
+    |-- index.html
+    |-- css/style.css
+    |-- js/script.js
+    `-- images/
 ```
 
 ## Projet réalisé
@@ -26,7 +25,7 @@ mohamed-trabelsi-tp-web/
 
 ## Mise en ligne
 
-Le site est publié avec GitHub Pages, depuis la branche `main`.
+Le site est publié avec GitHub Pages, depuis la branche `main` : https://mohamedtrabelsi729.github.io/portfoli/cv-portfolio/
 
 ## Auteur
 
