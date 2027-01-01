@@ -1,5 +1,4 @@
-# Mohamed Trabelsi — TP Programmation Web
-
+# Mohamed Trabelsi
 Dépôt public contenant mes projets du TP de programmation web.
 
 ## Structure
